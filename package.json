@@ -1,0 +1,11 @@
+{
+  "name": "ai-fighting-game",
+  "version": "1.0.0",
+  "description": "2D fighting game with AI-generated characters, sprites, and animations",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve . --cors"
+  },
+  "keywords": ["fighting-game", "ai", "procedural-generation", "2d"],
+  "license": "MIT"
+}

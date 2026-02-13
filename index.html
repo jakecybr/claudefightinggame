@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Fighter - Create Your Champion</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="gameCanvas" width="960" height="540"></canvas>
+
+  <!-- Character Creation Modal -->
+  <div id="creationModal" class="modal">
+    <div class="modal-content">
+      <h1>AI FIGHTER</h1>
+      <p class="subtitle">Describe your fighter and watch them come to life!</p>
+      <div class="creation-form">
+        <label for="charPrompt">Describe your character:</label>
+        <textarea id="charPrompt" rows="3" placeholder="e.g. A fire dragon warrior with red scales and big wings, breathes flames..."></textarea>
+        <div class="form-row">
+          <div>
+            <label for="charName">Fighter Name:</label>
+            <input type="text" id="charName" placeholder="e.g. Blaze">
+          </div>
+        </div>
+        <button id="generateBtn" onclick="generateCharacter()">GENERATE FIGHTER</button>
+        <div id="generatingStatus" class="hidden">
+          <div class="spinner"></div>
+          <span>Generating your fighter...</span>
+        </div>
+      </div>
+      <div class="preset-section">
+        <p>Or pick a preset:</p>
+        <div class="preset-buttons">
+          <button class="preset-btn" onclick="loadPreset('ninja')">Shadow Ninja</button>
+          <button class="preset-btn" onclick="loadPreset('robot')">Mech Robot</button>
+          <button class="preset-btn" onclick="loadPreset('wizard')">Fire Wizard</button>
+          <button class="preset-btn" onclick="loadPreset('knight')">Ice Knight</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fight Intro Overlay -->
+  <div id="fightIntro" class="modal hidden">
+    <div class="fight-intro-content">
+      <div class="vs-display">
+        <div id="p1Preview" class="fighter-preview"></div>
+        <span class="vs-text">VS</span>
+        <div id="p2Preview" class="fighter-preview"></div>
+      </div>
+      <button id="fightBtn" onclick="startFight()">FIGHT!</button>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameOver" class="modal hidden">
+    <div class="modal-content">
+      <h1 id="winnerText"></h1>
+      <div class="gameover-buttons">
+        <button onclick="rematch()">REMATCH</button>
+        <button onclick="newCharacter()">NEW CHARACTER</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/spriteGenerator.js"></script>
+  <script src="js/characterGenerator.js"></script>
+  <script src="js/particle.js"></script>
+  <script src="js/fighter.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/stage.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
